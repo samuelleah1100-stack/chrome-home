@@ -1,4 +1,4 @@
-const CACHE='chrome-home-v9-11.0.0', ICONS='chrome-home-icons-11';
+const CACHE='chrome-home-v9-12.0.0', ICONS='chrome-home-icons-12';
 const ROOT=new URL('./',self.location.href),INDEX=new URL('index.html',ROOT).href;
 self.addEventListener('install',e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.add(new Request(INDEX,{cache:'reload'}));await self.skipWaiting()})()));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if((k.startsWith('chrome-home-v9-')&&k!==CACHE)||(k.startsWith('chrome-home-icons-')&&k!==ICONS))await caches.delete(k);await self.clients.claim()})()));
